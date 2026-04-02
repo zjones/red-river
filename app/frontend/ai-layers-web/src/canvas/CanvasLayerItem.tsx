@@ -1,12 +1,12 @@
 import { Rect } from "react-konva";
 import type { KonvaEventObject } from "konva/lib/Node";
-import type { CanvasLayer } from "../types/canvas";
+import type { CanvasObject } from "../types/canvas";
 
 type CanvasLayerItemProps = {
-  layer: CanvasLayer;
+  layer: CanvasObject;
   isSelected: boolean;
   onSelect: (layerId: string) => void;
-  onChange: (layerId: string, updates: Partial<CanvasLayer>) => void;
+  onChange: (layerId: string, updates: Partial<CanvasObject>) => void;
 };
 
 export function CanvasLayerItem({ layer, isSelected, onSelect, onChange }: CanvasLayerItemProps) {
@@ -42,7 +42,6 @@ export function CanvasLayerItem({ layer, isSelected, onSelect, onChange }: Canva
       width={layer.width}
       height={layer.height}
       rotation={layer.rotation}
-      opacity={layer.opacity}
       visible={layer.visible}
       fill="#60a5fa"
       draggable

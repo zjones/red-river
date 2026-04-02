@@ -15,4 +15,6 @@ public class Layer
     public DateTime UpdatedAtUtc { get; set; }
 
     public Project? Project { get; set; }
+    public List<CompositionObject> CompositionObjects { get; set; } = [];
+    public List<Annotation> Annotations { get; set; } = [];
 }

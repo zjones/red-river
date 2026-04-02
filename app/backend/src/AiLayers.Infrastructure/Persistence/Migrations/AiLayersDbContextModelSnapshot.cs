@@ -17,6 +17,109 @@ namespace AiLayers.Infrastructure.Persistence.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "8.0.25");
 
+            modelBuilder.Entity("AiLayers.Domain.Entities.Annotation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("CompositionObjectId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Key")
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("LayerId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompositionObjectId");
+
+                    b.HasIndex("LayerId");
+
+                    b.ToTable("Annotations", t =>
+                        {
+                            t.HasCheckConstraint("CK_Annotations_Target", "(\"LayerId\" IS NOT NULL AND \"CompositionObjectId\" IS NULL) OR (\"LayerId\" IS NULL AND \"CompositionObjectId\" IS NOT NULL)");
+                        });
+                });
+
+            modelBuilder.Entity("AiLayers.Domain.Entities.CompositionObject", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DataJson")
+                        .IsRequired()
+                        .HasMaxLength(8000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<double>("Height")
+                        .HasColumnType("REAL");
+
+                    b.Property<Guid>("LayerId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<double>("Rotation")
+                        .HasColumnType("REAL");
+
+                    b.Property<int>("SemanticRole")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("Visible")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<double>("Width")
+                        .HasColumnType("REAL");
+
+                    b.Property<double>("X")
+                        .HasColumnType("REAL");
+
+                    b.Property<double>("Y")
+                        .HasColumnType("REAL");
+
+                    b.Property<int>("ZIndex")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LayerId");
+
+                    b.HasIndex("LayerId", "ZIndex");
+
+                    b.ToTable("CompositionObjects", (string)null);
+                });
+
             modelBuilder.Entity("AiLayers.Domain.Entities.Layer", b =>
                 {
                     b.Property<Guid>("Id")
@@ -86,6 +189,34 @@ namespace AiLayers.Infrastructure.Persistence.Migrations
                     b.ToTable("Projects", (string)null);
                 });
 
+            modelBuilder.Entity("AiLayers.Domain.Entities.Annotation", b =>
+                {
+                    b.HasOne("AiLayers.Domain.Entities.CompositionObject", "CompositionObject")
+                        .WithMany("Annotations")
+                        .HasForeignKey("CompositionObjectId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("AiLayers.Domain.Entities.Layer", "Layer")
+                        .WithMany("Annotations")
+                        .HasForeignKey("LayerId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.Navigation("CompositionObject");
+
+                    b.Navigation("Layer");
+                });
+
+            modelBuilder.Entity("AiLayers.Domain.Entities.CompositionObject", b =>
+                {
+                    b.HasOne("AiLayers.Domain.Entities.Layer", "Layer")
+                        .WithMany("CompositionObjects")
+                        .HasForeignKey("LayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Layer");
+                });
+
             modelBuilder.Entity("AiLayers.Domain.Entities.Layer", b =>
                 {
                     b.HasOne("AiLayers.Domain.Entities.Project", "Project")
@@ -95,6 +226,18 @@ namespace AiLayers.Infrastructure.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Project");
+                });
+
+            modelBuilder.Entity("AiLayers.Domain.Entities.CompositionObject", b =>
+                {
+                    b.Navigation("Annotations");
+                });
+
+            modelBuilder.Entity("AiLayers.Domain.Entities.Layer", b =>
+                {
+                    b.Navigation("Annotations");
+
+                    b.Navigation("CompositionObjects");
                 });
 
             modelBuilder.Entity("AiLayers.Domain.Entities.Project", b =>

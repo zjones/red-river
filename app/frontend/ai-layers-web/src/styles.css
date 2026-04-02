@@ -80,11 +80,13 @@ td {
 }
 
 .left-panel {
-  width: 220px;
+  width: 300px;
 }
 
 .right-panel {
-  width: 240px;
+  width: 360px;
+  max-height: 650px;
+  overflow-y: auto;
 }
 
 .editor-canvas-wrap {
@@ -143,6 +145,38 @@ td {
   background: #dbeafe;
 }
 
+.layer-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.layer-visible-toggle {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 12px;
+  color: #4b5563;
+}
+
+.object-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.order-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.order-actions button {
+  min-width: 28px;
+  padding: 6px 8px;
+}
+
 .layer-empty {
   color: #6b7280;
   padding: 8px 0;
@@ -152,8 +186,71 @@ td {
   margin: 8px 0;
 }
 
+.properties {
+  display: grid;
+  gap: 8px;
+}
+
+.properties label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+
 .properties-actions {
   margin-top: 12px;
   display: grid;
   gap: 8px;
+}
+
+.hint {
+  color: #6b7280;
+  margin: 6px 0;
+  font-size: 13px;
+}
+
+.section-divider {
+  border-top: 1px solid #e5e7eb;
+  margin: 12px 0;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.annotation-groups {
+  display: grid;
+  gap: 8px;
+}
+
+.annotation-group h5 {
+  margin: 0 0 6px;
+}
+
+.annotation-row {
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 8px;
+  display: grid;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.annotation-type {
+  margin: 0;
+  font-size: 12px;
+  color: #4b5563;
+}
+
+.ai-annotation {
+  border-color: #8b5cf6;
+  background: #f5f3ff;
+}
+
+.annotation-editor {
+  display: grid;
+  gap: 6px;
 }

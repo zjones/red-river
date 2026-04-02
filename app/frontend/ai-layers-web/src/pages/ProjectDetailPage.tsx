@@ -48,7 +48,11 @@ export function ProjectDetailPage() {
           </p>
         ) : null}
         {project ? (
-          <CanvasEditorPage canvasWidth={project.canvasWidth} canvasHeight={project.canvasHeight} />
+          <CanvasEditorPage
+            project={project}
+            canvasWidth={project.canvasWidth}
+            canvasHeight={project.canvasHeight}
+          />
         ) : (
           <p>Loading canvas editor...</p>
         )}

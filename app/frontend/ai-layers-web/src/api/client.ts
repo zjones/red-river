@@ -1,8 +1,14 @@
 import type {
+  Annotation,
+  CompositionObject,
+  CreateAnnotationRequest,
+  CreateCompositionObjectRequest,
   CreateLayerRequest,
   CreateProjectRequest,
   Layer,
   Project,
+  UpdateAnnotationRequest,
+  UpdateCompositionObjectRequest,
   UpdateLayerRequest,
   UpdateProjectRequest
 } from "./types";
@@ -74,6 +80,45 @@ export const apiClient = {
     }),
   deleteLayer: (id: string) =>
     request<void>(`/api/layers/${id}`, {
+      method: "DELETE"
+    }),
+  getObjectsByLayerId: (layerId: string) =>
+    request<CompositionObject[]>(`/api/layers/${layerId}/objects`),
+  createObject: (layerId: string, payload: CreateCompositionObjectRequest) =>
+    request<CompositionObject>(`/api/layers/${layerId}/objects`, {
+      method: "POST",
+      body: JSON.stringify(payload)
+    }),
+  updateObject: (id: string, payload: UpdateCompositionObjectRequest) =>
+    request<CompositionObject>(`/api/objects/${id}`, {
+      method: "PUT",
+      body: JSON.stringify(payload)
+    }),
+  deleteObject: (id: string) =>
+    request<void>(`/api/objects/${id}`, {
+      method: "DELETE"
+    }),
+  getLayerAnnotations: (layerId: string) =>
+    request<Annotation[]>(`/api/layers/${layerId}/annotations`),
+  createLayerAnnotation: (layerId: string, payload: CreateAnnotationRequest) =>
+    request<Annotation>(`/api/layers/${layerId}/annotations`, {
+      method: "POST",
+      body: JSON.stringify(payload)
+    }),
+  getObjectAnnotations: (objectId: string) =>
+    request<Annotation[]>(`/api/objects/${objectId}/annotations`),
+  createObjectAnnotation: (objectId: string, payload: CreateAnnotationRequest) =>
+    request<Annotation>(`/api/objects/${objectId}/annotations`, {
+      method: "POST",
+      body: JSON.stringify(payload)
+    }),
+  updateAnnotation: (id: string, payload: UpdateAnnotationRequest) =>
+    request<Annotation>(`/api/annotations/${id}`, {
+      method: "PUT",
+      body: JSON.stringify(payload)
+    }),
+  deleteAnnotation: (id: string) =>
+    request<void>(`/api/annotations/${id}`, {
       method: "DELETE"
     })
 };

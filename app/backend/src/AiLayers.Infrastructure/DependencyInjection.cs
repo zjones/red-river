@@ -15,6 +15,8 @@ public static class DependencyInjection
 
         services.AddScoped<IProjectService, ProjectService>();
         services.AddScoped<ILayerService, LayerService>();
+        services.AddScoped<ICompositionObjectService, CompositionObjectService>();
+        services.AddScoped<IAnnotationService, AnnotationService>();
 
         return services;
     }

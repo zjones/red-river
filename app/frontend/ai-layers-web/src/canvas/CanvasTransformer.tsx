@@ -3,10 +3,10 @@ import { Transformer } from "react-konva";
 import type Konva from "konva";
 
 type CanvasTransformerProps = {
-  selectedLayerId: string | null;
+  selectedObjectId: string | null;
 };
 
-export function CanvasTransformer({ selectedLayerId }: CanvasTransformerProps) {
+export function CanvasTransformer({ selectedObjectId }: CanvasTransformerProps) {
   const transformerRef = useRef<Konva.Transformer>(null);
 
   useEffect(() => {
@@ -15,19 +15,19 @@ export function CanvasTransformer({ selectedLayerId }: CanvasTransformerProps) {
       return;
     }
 
-    if (!selectedLayerId) {
+    if (!selectedObjectId) {
       transformer.nodes([]);
       transformer.getLayer()?.batchDraw();
       return;
     }
 
     const stage = transformer.getStage();
-    const selectedNode = stage?.findOne(`#${selectedLayerId}`);
+    const selectedNode = stage?.findOne(`#${selectedObjectId}`);
     transformer.nodes(selectedNode ? [selectedNode] : []);
     transformer.getLayer()?.batchDraw();
-  }, [selectedLayerId]);
+  }, [selectedObjectId]);
 
-  if (!selectedLayerId) {
+  if (!selectedObjectId) {
     return null;
   }
 
