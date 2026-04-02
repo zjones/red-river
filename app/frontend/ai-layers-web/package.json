@@ -9,8 +9,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "konva": "latest",
     "react": "latest",
     "react-dom": "latest",
+    "react-konva": "latest",
     "react-router-dom": "latest"
   },
   "devDependencies": {
